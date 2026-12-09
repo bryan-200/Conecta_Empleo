@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo — Plataforma de Desarrollo Profesional (HCI)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- BARRA DE NAVEGACIÓN SUPERIOR IDÉNTICA Y VISIBLE -->
+  <header class="top-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <svg class="brand-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+        <div>
+          <span class="brand-title">Conecta Empleo</span>
+          <span class="brand-subtitle">Diseño Centrado en el Usuario · 1ASI0784</span>
+        </div>
+      </div>
+
+      <nav class="segment-nav" aria-label="Navegación entre segmentos objetivo">
+        <button type="button" class="nav-btn active" data-target="segmento-1" aria-pressed="true">
+          Segmento 1: Estudiantes y Egresados
+        </button>
+        <button type="button" class="nav-btn" data-target="segmento-2" aria-pressed="false">
+          Segmento 2: Profesionales con Experiencia
+        </button>
+        <button type="button" class="nav-btn" data-target="segmento-3" aria-pressed="false">
+          Segmento 3: Reconversión Laboral
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container main-content">
+    <!-- Región accesible global para retroalimentación dinámica -->
+    <div id="global-status" class="status-banner" role="status" aria-live="polite">
+      Vista activa: <strong>Segmento 1 (Estudiantes y Recién Egresados)</strong>. Usa los botones superiores para cambiar de perfil.
+    </div>
+
+    <!-- =====================================================================
+         SEGMENTO 1: ESTUDIANTES Y RECIÉN EGRESADOS
+         ===================================================================== -->
+    <section id="segmento-1" class="segment-view active" aria-labelledby="h1-seg1">
+      <div class="segment-header">
+        <div>
+          <span class="badge-segment">Segmento 1 · Primer Empleo y Prácticas</span>
+          <h1 id="h1-seg1">Explorador Guiado de Oportunidades y Verificación de Requisitos</h1>
+        </div>
+        <!-- Control de lenguaje claro (Diseño Inclusivo) -->
+        <label class="toggle-control">
+          <input type="checkbox" id="toggle-lenguaje-claro-s1" />
+          <span>Activar lenguaje claro sin tecnicismos</span>
+        </label>
+      </div>
+
+      <!-- Buscador y Filtros editables (Control del usuario sobre IA) -->
+      <div class="card filter-card">
+        <form id="form-s1" class="inline-form" novalidate>
+          <div class="field-group">
+            <label for="s1-query">Puesto o carrera</label>
+            <input type="text" id="s1-query" placeholder="Ej. Practicante UX, Soporte TI, Datos..." />
+          </div>
+          <div class="field-group">
+            <label for="s1-modalidad">Modalidad</label>
+            <select id="s1-modalidad">
+              <option value="todos">Todas las modalidades</option>
+              <option value="Remoto">Remoto</option>
+              <option value="Híbrido">Híbrido</option>
+              <option value="Presencial">Presencial</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="s1-salario">Expectativa salarial mínima (S/)</label>
+            <input type="number" id="s1-salario" min="0" step="100" value="1200" aria-describedby="s1-salario-err" />
+            <span id="s1-salario-err" class="error-text" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn btn-accent">Filtrar con IA</button>
+        </form>
+      </div>
+
+      <div class="grid-s1">
+        <!-- Listado de convocatorias con explicación de IA y recordatorio de fecha límite -->
+        <div class="card">
+          <h2>Convocatorias Recomendadas por IA (Criterios Visibles)</h2>
+          <p class="helper-text">La IA prioriza vacantes según tu ciclo académico y salario esperado. Puedes ajustar los filtros arriba.</p>
+          <div id="s1-vacantes-list" class="vacantes-list"></div>
+        </div>
+
+        <!-- Panel derecho: Checklist de verificación previa y Alertas de fechas límite -->
+        <aside class="sidebar-stack">
+          <div class="card">
+            <h2>Verificador de Requisitos Indispensables</h2>
+            <p class="helper-text" id="s1-checklist-titulo">Selecciona una oferta para validar requisitos antes de postular.</p>
+            <form id="s1-checklist-form" class="checklist-box">
+              <p class="empty-msg">Haz clic en "Verificar requisitos" en cualquier oferta.</p>
+            </form>
+            <button type="button" id="btn-confirmar-postulacion-s1" class="btn btn-accent btn-full" disabled>
+              Confirmar Postulación
+            </button>
+          </div>
+
+          <div class="card">
+            <h2>Mis Recordatorios de Cierre</h2>
+            <ul id="s1-guardados-list" class="saved-list">
+              <li class="empty-msg">Aún no has guardado convocatorias con alerta de fecha límite.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SEGMENTO 2: PROFESIONALES CON EXPERIENCIA (BOCETO EXACTO DEL USUARIO)
+         ===================================================================== -->
+    <section id="segmento-2" class="segment-view" hidden aria-labelledby="h1-seg2">
+      <div class="segment-header">
+        <div>
+          <span class="badge-segment">Segmento 2 · Privacidad, Seguimiento y Comparación</span>
+          <h1 id="h1-seg2">Panel de Control Profesional y Trazabilidad de Postulaciones</h1>
+        </div>
+      </div>
+
+      <!-- FILA SUPERIOR: IZQUIERDA (Estado de postulaciones) | DERECHA (Perfil + Ojo ocultar) -->
+      <div class="grid-s2-top">
+        <!-- Costado izquierdo: Estado de postulaciones -->
+        <article class="card">
+          <div class="card-head-row">
+            <h2>Estado de mis Postulaciones</h2>
+            <span class="pill-info">Actualización en tiempo real</span>
+          </div>
+          <p class="helper-text">Visualiza la etapa exacta de cada proceso y la fecha en que comenzó para evitar incertidumbre.</p>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Puesto y Empresa</th>
+                  <th>Inicio del Proceso</th>
+                  <th>Estado Actual</th>
+                  <th>Detalle IA / Feedback</th>
+                </tr>
+              </thead>
+              <tbody id="s2-postulaciones-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Parte superior derecha: Visualización de perfil + Ojo para ocultar perfil -->
+        <article class="card profile-card" id="s2-perfil-card">
+          <div class="profile-top">
+            <div class="avatar-circle" aria-hidden="true">CM</div>
+            <div class="profile-info">
+              <h2>Camila Mendoza</h2>
+              <p class="role-text">Product Designer Senior · 5 años exp.</p>
+              <span id="s2-visibilidad-badge" class="status-pill status-publico">Perfil Visible</span>
+            </div>
+          </div>
+
+          <div id="s2-perfil-detalles" class="profile-details">
+            <p><strong>Especialidad:</strong> UX Research, Design Systems, Figma</p>
+            <p><strong>Pretensión:</strong> S/ 7,500 · Modalidad Híbrida</p>
+            <p><strong>CV Verificado:</strong> Portafolio_CM_2026.pdf</p>
+          </div>
+
+          <!-- Abajo del perfil: Ojo donde el usuario podrá ocultar su perfil -->
+          <div class="profile-privacy-bar">
+            <button type="button" id="btn-toggle-perfil" class="btn btn-outline-dark btn-full" aria-pressed="false">
+              <svg id="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <span id="text-toggle-perfil">Ocultar mi perfil a empresas</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- FILA MEDIA: IZQUIERDA (Empresas que pueden ver su perfil) | DERECHA (Formulario rápido debajo del perfil) -->
+      <div class="grid-s2-middle">
+        <!-- Costado izquierdo: Empresas que pueden ver su perfil -->
+        <article class="card">
+          <h2>Empresas con Acceso a tu Perfil</h2>
+          <p class="helper-text">Controla qué organizaciones pueden visualizar tus antecedentes laborales y CV.</p>
+          <ul id="s2-empresas-list" class="company-access-list"></ul>
+        </article>
+
+        <!-- Debajo del perfil: Formulario rápido para buscar un puesto -->
+        <article class="card">
+          <h2>Búsqueda Rápida de Puesto</h2>
+          <form id="form-s2-rapido" class="stack-form" novalidate>
+            <div class="field-group">
+              <label for="s2-puesto-input">Título del puesto o palabra clave</label>
+              <input type="text" id="s2-puesto-input" placeholder="Ej. UX Lead, Product Manager, UI Senior" required aria-describedby="s2-busqueda-err" />
+              <span id="s2-busqueda-err" class="error-text" aria-live="polite"></span>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="s2-filtro-mod">Modalidad</label>
+                <select id="s2-filtro-mod">
+                  <option value="Todos">Cualquiera</option>
+                  <option value="Híbrido">Híbrido</option>
+                  <option value="Remoto">Remoto</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="s2-filtro-crecimiento">Prioridad IA</label>
+                <select id="s2-filtro-crecimiento">
+                  <option value="salario">Mayor remuneración</option>
+                  <option value="crecimiento">Plan de línea de carrera</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-accent">Buscar y Añadir al Comparador</button>
+          </form>
+        </article>
+      </div>
+
+      <!-- FILA INFERIOR: DEBAJO DE TODO ESO AL FINAL UN CUADRO COMPARATIVO DE OFERTAS LABORALES -->
+      <article class="card comparison-section">
+        <div class="card-head-row">
+          <div>
+            <h2>Cuadro Comparativo de Ofertas Laborales</h2>
+            <p class="helper-text">Compara remuneración, modalidad, ubicación, beneficios y crecimiento profesional antes de decidir.</p>
+          </div>
+          <span class="ai-tag">Asistente IA: Resalta mejor coincidencia editable</span>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table compare-table">
+            <thead>
+              <tr>
+                <th>Criterio de Evaluación</th>
+                <th id="comp-col-1">Oferta A: TechBank Perú</th>
+                <th id="comp-col-2">Oferta B: RetailNova Latam</th>
+                <th id="comp-col-3">Oferta C: CloudSalud Global</th>
+              </tr>
+            </thead>
+            <tbody id="s2-comparativo-body"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- =====================================================================
+         SEGMENTO 3: RECONVERSIÓN LABORAL (BOCETO EXACTO DEL USUARIO)
+         ===================================================================== -->
+    <section id="segmento-3" class="segment-view" hidden aria-labelledby="h1-seg3">
+      <div class="segment-header">
+        <div>
+          <span class="badge-segment">Segmento 3 · Cambio de Sector y Brechas de Conocimiento</span>
+          <h1 id="h1-seg3">Explorador de Sectores Compatibles y Ruta de Aprendizaje</h1>
+        </div>
+      </div>
+
+      <!-- FILA SUPERIOR: IZQUIERDA (Sectores y habilidades que necesita) | DERECHA (Módulo de habilidades + comparar sector) -->
+      <div class="grid-s3-top">
+        <!-- Costado izquierdo: Sectores y sus habilidades que necesita -->
+        <article class="card">
+          <h2>Sectores Emergentes y Habilidades Requeridas</h2>
+          <p class="helper-text">Explora qué competencias demandan otros sectores y qué tan compatibles son con tu perfil.</p>
+          <div id="s3-sectores-grid" class="sectors-grid"></div>
+        </article>
+
+        <!-- Parte superior derecha: Módulo de habilidades + escribir sector y comparar -->
+        <article class="card">
+          <h2>Mis Habilidades Actuales y Comparador de Sector</h2>
+          <div class="skills-chips" id="s3-mis-habilidades" aria-label="Tus habilidades registradas">
+            <span class="skill-chip">Excel Avanzado</span>
+            <span class="skill-chip">Atención al Cliente</span>
+            <span class="skill-chip">Gestión de Inventarios</span>
+            <span class="skill-chip">Comunicación Efectiva</span>
+          </div>
+
+          <form id="form-s3-comparar" class="stack-form mt-1" novalidate>
+            <div class="field-group">
+              <label for="s3-sector-input">Escribe un sector laboral para comparar con tus habilidades</label>
+              <input type="text" id="s3-sector-input" list="sectores-sugeridos" placeholder="Ej. Analítica de Datos, Diseño UX, Logística Digital" required aria-describedby="s3-sector-err" />
+              <datalist id="sectores-sugeridos">
+                <option value="Analítica de Datos"></option>
+                <option value="Diseño UX/UI"></option>
+                <option value="E-Commerce y Operaciones"></option>
+              </datalist>
+              <span id="s3-sector-err" class="error-text" aria-live="polite"></span>
+            </div>
+            <button type="submit" class="btn btn-accent">Comparar Brecha de Habilidades</button>
+          </form>
+
+          <div id="s3-comparacion-resultado" class="ai-result-box" aria-live="polite">
+            Escribe un sector arriba para ver qué habilidades ya tienes y cuáles te faltan.
+          </div>
+        </article>
+      </div>
+
+      <!-- FILA MEDIA: IZQUIERDA (Guía con botones Antes y Después + descripción encima) | DERECHA (Módulo guía de conocimiento: escoger con cuál empezar) -->
+      <div class="grid-s3-middle">
+        <!-- Costado izquierdo: Guía con botones de antes y después con su descripción encima -->
+        <article class="card step-guide-card">
+          <h2>Paso a Paso de la Ruta Seleccionada</h2>
+          <div id="s3-paso-descripcion" class="step-description-box">
+            <span class="step-counter" id="s3-paso-contador">Paso 1 de 3</span>
+            <h3 id="s3-paso-titulo">Fundamentos de Interpretación de Datos</h3>
+            <p id="s3-paso-texto">Aprende a transformar tus reportes actuales de Excel en indicadores clave de negocio sin programar desde cero.</p>
+          </div>
+          <div class="step-controls">
+            <button type="button" id="btn-guia-antes" class="btn btn-outline-dark" disabled>
+              ← Antes
+            </button>
+            <button type="button" id="btn-guia-despues" class="btn btn-accent">
+              Después →
+            </button>
+          </div>
+        </article>
+
+        <!-- Debajo del módulo de habilidades: Módulo de guía de conocimiento (escoger con qué guía empezar primero) -->
+        <article class="card">
+          <h2>Módulo de Guía de Conocimiento</h2>
+          <p class="helper-text">Tú tienes el control: elige con qué guía deseas empezar primero según tu tiempo y objetivo.</p>
+          <form id="form-s3-guia" class="guide-selector-list">
+            <label class="guide-option">
+              <input type="radio" name="guia-inicial" value="datos" checked />
+              <div>
+                <strong>Guía 1: De Excel a Analítica de Datos (4 semanas)</strong>
+                <span>Ideal si ya manejas hojas de cálculo y reportes operativos.</span>
+              </div>
+            </label>
+            <label class="guide-option">
+              <input type="radio" name="guia-inicial" value="ux" />
+              <div>
+                <strong>Guía 2: De Atención al Cliente a Diseño UX (6 semanas)</strong>
+                <span>Aprovecha tu empatía con usuarios para diseñar interfaces.</span>
+              </div>
+            </label>
+            <label class="guide-option">
+              <input type="radio" name="guia-inicial" value="ecommerce" />
+              <div>
+                <strong>Guía 3: De Inventarios a Operaciones E-Commerce (3 semanas)</strong>
+                <span>Transición rápida hacia plataformas digitales de venta.</span>
+              </div>
+            </label>
+          </form>
+        </article>
+      </div>
+
+      <!-- FILA INFERIOR: HASTA ABAJO UN TRADUCTOR TÉCNICO CON IA -->
+      <article class="card translator-card">
+        <div class="card-head-row">
+          <div>
+            <h2>Traductor Técnico Asistido por IA</h2>
+            <p class="helper-text">Escribe una palabra o sigla técnica de una oferta laboral para entenderla en lenguaje sencillo.</p>
+          </div>
+          <span class="ai-tag">IA Explicable + Control Humano</span>
+        </div>
+
+        <form id="form-s3-traductor" class="inline-form" novalidate>
+          <div class="field-group flex-grow">
+            <label for="s3-palabra-tecnica">Palabra o término técnico</label>
+            <input type="text" id="s3-palabra-tecnica" placeholder="Ej. KPI, Scrum, SQL, Wireframe, CRM" required aria-describedby="s3-traductor-err" />
+            <span id="s3-traductor-err" class="error-text" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn btn-accent">Traducir Término</button>
+        </form>
+
+        <div id="s3-traduccion-salida" class="translator-output" hidden>
+          <p id="s3-traduccion-definicion" class="definition-text"></p>
+          <div class="ai-followup-prompt">
+            <p><strong>Asistente IA:</strong> ¿Quieres saber más y ver qué puestos de trabajo usan esta palabra técnica?</p>
+            <div class="followup-actions">
+              <button type="button" id="btn-saber-mas-si" class="btn btn-accent">Sí, mostrar puestos relacionados</button>
+              <button type="button" id="btn-saber-mas-no" class="btn btn-outline-dark">No, solo la definición</button>
+            </div>
+          </div>
+          <div id="s3-puestos-relacionados" class="related-jobs-box" hidden></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Conecta Empleo · Prototipo Funcional HCI (1ASI0784) · Regla de Color 60-30-10 y Accesibilidad WCAG 2.2 AA</p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
